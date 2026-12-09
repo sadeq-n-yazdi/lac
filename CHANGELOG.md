@@ -7,6 +7,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.5.2] - 2026-12-09
+
+### Added
+
+- A release workflow: pushing a `v*` tag builds `lac` and `lacd` for linux and darwin (amd64, arm64)
+  with GoReleaser and publishes them, with checksums, as a GitHub Release.
+
+### Changed
+
+- Built with Go 1.27.5, which carries security fixes to `net/http`, `crypto/tls` and `encoding/json`.
+
 ## [0.5.1] - 2026-10-16
 
 ### Added
@@ -206,7 +217,8 @@ other, queue for the scarce things, hand work to a shared worker, and tell you w
 - CI on Linux and macOS: build, `go vet`, golangci-lint (including gosec), `govulncheck`, and the
   whole suite under the race detector.
 
-[Unreleased]: https://github.com/sadeq-n-yazdi/lac/compare/v0.5.1...HEAD
+[Unreleased]: https://github.com/sadeq-n-yazdi/lac/compare/v0.5.2...HEAD
+[0.5.2]: https://github.com/sadeq-n-yazdi/lac/compare/v0.5.1...v0.5.2
 [0.5.1]: https://github.com/sadeq-n-yazdi/lac/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/sadeq-n-yazdi/lac/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/sadeq-n-yazdi/lac/compare/v0.3.0...v0.4.0
