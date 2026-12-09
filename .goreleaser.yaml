@@ -1,0 +1,70 @@
+# GoReleaser configuration for lac and lacd.
+# Docs: https://goreleaser.com
+version: 2
+
+project_name: lac
+
+before:
+  hooks:
+    - go mod tidy
+
+builds:
+  - id: lac
+    main: ./cmd/lac
+    binary: lac
+    env: &build_env
+      - CGO_ENABLED=0
+    # No Windows: internal/singleton locks with unix.Flock.
+    goos: &build_goos
+      - linux
+      - darwin
+    goarch: &build_goarch
+      - amd64
+      - arm64
+    flags: &build_flags
+      - -trimpath
+    # Matches the Makefile: strip debug info and inject what `lac version` prints.
+    ldflags: &build_ldflags
+      - -s -w
+      - -X sadeq.uk/lac/internal/version.Version={{ .Tag }}
+      - -X sadeq.uk/lac/internal/version.Commit={{ .ShortCommit }}
+      - -X sadeq.uk/lac/internal/version.BuildDate={{ .Date }}
+  - id: lacd
+    main: ./cmd/lacd
+    binary: lacd
+    env: *build_env
+    goos: *build_goos
+    goarch: *build_goarch
+    flags: *build_flags
+    ldflags: *build_ldflags
+
+archives:
+  - id: lac
+    ids:
+      - lac
+      - lacd
+    name_template: >-
+      {{ .ProjectName }}_{{ .Os }}_{{ .Arch }}
+    files:
+      - README.md
+      - LICENSE
+      - CHANGELOG.md
+
+checksum:
+  name_template: checksums.txt
+  algorithm: sha256
+
+changelog:
+  sort: asc
+  use: git
+  filters:
+    exclude:
+      - "^docs:"
+      - "^test:"
+      - "^chore:"
+      - "Merge pull request"
+      - "Merge branch"
+
+release:
+  draft: false
+  prerelease: auto
