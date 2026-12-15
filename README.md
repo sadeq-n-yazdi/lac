@@ -80,7 +80,7 @@ and the [issue tracker](https://github.com/sadeq-n-yazdi/lac/issues) for anythin
 
 ## Install
 
-Requires Go 1.26 or newer. There is no cgo dependency — the SQLite driver is pure Go.
+Requires Go 1.27.5 or newer. There is no cgo dependency — the SQLite driver is pure Go.
 
 ```sh
 git clone https://github.com/sadeq-n-yazdi/lac.git
