@@ -152,7 +152,7 @@ func (c *client) call(ctx context.Context, method string, payload map[string]any
 		return nil, fmt.Errorf("encoding the %s request: %w", method, err)
 	}
 
-	endpoint, err := url.JoinPath(c.baseURL, "bot"+c.token, method)
+	endpoint, err := url.JoinPath(c.baseURL, url.PathEscape("bot"+c.token), url.PathEscape(method))
 	if err != nil {
 		return nil, fmt.Errorf("building the %s request: %w", method, err)
 	}
