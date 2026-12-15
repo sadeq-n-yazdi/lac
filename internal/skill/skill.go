@@ -85,10 +85,10 @@ func Install(directory string) (Result, error) {
 		return Result{}, fmt.Errorf("reading %s: %w", target, err)
 	}
 
-	if err := os.MkdirAll(filepath.Dir(target), directoryMode); err != nil {
+	if err := os.MkdirAll(filepath.Dir(target), directoryMode); err != nil { //nolint:gosec // a skill directory, readable like the rest of ~/.claude
 		return Result{}, fmt.Errorf("creating %s: %w", filepath.Dir(target), err)
 	}
-	if err := os.WriteFile(target, []byte(content), fileMode); err != nil {
+	if err := os.WriteFile(target, []byte(content), fileMode); err != nil { //nolint:gosec // a skill file holds no secret
 		return Result{}, fmt.Errorf("writing %s: %w", target, err)
 	}
 

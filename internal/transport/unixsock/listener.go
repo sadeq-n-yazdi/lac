@@ -151,7 +151,7 @@ func prepareDirectory(directory string) error {
 	if err := os.MkdirAll(directory, directoryMode); err != nil {
 		return fmt.Errorf("creating %s: %w", directory, err)
 	}
-	if err := os.Chmod(directory, directoryMode); err != nil {
+	if err := os.Chmod(directory, directoryMode); err != nil { //nolint:gosec // a directory needs the execute bit; 0700 is owner-only
 		return fmt.Errorf("tightening permissions on %s: %w", directory, err)
 	}
 
