@@ -85,9 +85,11 @@ func Install(directory string) (Result, error) {
 		return Result{}, fmt.Errorf("reading %s: %w", target, err)
 	}
 
+	//nolint:gosec // G301: the skill is public text shipped in the binary; nothing here is secret
 	if err := os.MkdirAll(filepath.Dir(target), directoryMode); err != nil {
 		return Result{}, fmt.Errorf("creating %s: %w", filepath.Dir(target), err)
 	}
+	//nolint:gosec // G306: the skill is public text shipped in the binary; nothing here is secret
 	if err := os.WriteFile(target, []byte(content), fileMode); err != nil {
 		return Result{}, fmt.Errorf("writing %s: %w", target, err)
 	}

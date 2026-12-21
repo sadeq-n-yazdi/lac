@@ -152,10 +152,10 @@ func (c *client) call(ctx context.Context, method string, payload map[string]any
 		return nil, fmt.Errorf("encoding the %s request: %w", method, err)
 	}
 
-	endpoint, err := url.JoinPath(c.baseURL, "bot"+c.token, method)
-	if err != nil {
-		return nil, fmt.Errorf("building the %s request: %w", method, err)
-	}
+	// The token is escaped so it is always exactly one path segment. url.JoinPath would clean the
+	// path, and a token holding "/" or ".." would then change which endpoint is called. baseURL has
+	// no trailing slash (newClient trims it), and method is one of this file's constants.
+	endpoint := c.baseURL + "/" + url.PathEscape("bot"+c.token) + "/" + method
 
 	request, err := http.NewRequestWithContext(ctx, http.MethodPost, endpoint, bytes.NewReader(body))
 	if err != nil {
