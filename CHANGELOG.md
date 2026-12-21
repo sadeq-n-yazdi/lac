@@ -7,6 +7,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- Built with the latest releases of its libraries: `modernc.org/sqlite` v1.64.0 (with `modernc.org/libc`
+  v1.83.3), `golang.org/x/sys` v0.51.0 and `go.yaml.in/yaml/v3` v3.0.6. Go 1.27.5 is still the newest
+  release.
+
 ### Fixed
 
 - The Telegram bridge escapes the bot token in the request path. A token containing `/` or `..`
