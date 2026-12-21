@@ -65,6 +65,7 @@ Dependencies point inward: `internal/core` (domain) ← `internal/service` (use 
 new front end means adding a transport, not touching business rules.
 
 - [docs/architecture.md](docs/architecture.md) — how the parts fit together, and why
+- [docs/adr/](docs/adr/README.md) — the architecture decision records behind those choices
 - [docs/protocol.md](docs/protocol.md) — the JSON-RPC surface, for writing a client
 - [docs/mcp.md](docs/mcp.md) — using LAC from Claude Code, Codex or another MCP client
 - [docs/running.md](docs/running.md) — running the daemon as a login service, and where its files live
