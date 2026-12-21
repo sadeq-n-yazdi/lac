@@ -7,6 +7,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+- The Telegram bridge escapes the bot token in the request path. A token containing `/` or `..`
+  used to be cleaned out of the path, so the request went to a different endpoint than the one
+  named.
+
 ## [0.5.2] - 2026-12-09
 
 ### Added
