@@ -7,6 +7,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.5.3] - 2026-12-21
+
 ### Changed
 
 - Built with the latest releases of its libraries: `modernc.org/sqlite` v1.64.0 (with `modernc.org/libc`
@@ -229,7 +231,8 @@ other, queue for the scarce things, hand work to a shared worker, and tell you w
 - CI on Linux and macOS: build, `go vet`, golangci-lint (including gosec), `govulncheck`, and the
   whole suite under the race detector.
 
-[Unreleased]: https://github.com/sadeq-n-yazdi/lac/compare/v0.5.2...HEAD
+[Unreleased]: https://github.com/sadeq-n-yazdi/lac/compare/v0.5.3...HEAD
+[0.5.3]: https://github.com/sadeq-n-yazdi/lac/compare/v0.5.2...v0.5.3
 [0.5.2]: https://github.com/sadeq-n-yazdi/lac/compare/v0.5.1...v0.5.2
 [0.5.1]: https://github.com/sadeq-n-yazdi/lac/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/sadeq-n-yazdi/lac/compare/v0.4.0...v0.5.0
